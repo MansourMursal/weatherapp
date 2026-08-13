@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Modern weather application with current conditions and forecast."
+    >
+
+    <title>SkyCast - Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+    <div class="background">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">☁️</span>
+            <span>SkyCast</span>
+        </a>
+
+        <button
+            class="theme-button"
+            id="themeButton"
+            aria-label="Toggle dark mode"
+        >
+            🌙
+        </button>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">🔍</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                >
+
+                <button id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+            <button
+                class="location-button"
+                id="locationButton"
+            >
+                📍 Use my location
+            </button>
+
+        </section>
+
+
+        <!-- ERROR -->
+        <div
+            class="message error-message"
+            id="errorMessage"
+        ></div>
+
+
+        <!-- LOADING -->
+        <div
+            class="loading"
+            id="loading"
+        >
+            <div class="spinner"></div>
+            <p>Getting weather data...</p>
+        </div>
+
+
+        <!-- WEATHER APP -->
+        <section id="weatherContent" class="weather-content">
+
+            <!-- CURRENT WEATHER -->
+            <article class="current-weather card">
+
+                <div class="current-top">
+
+                    <div>
+
+                        <p class="label">
+                            CURRENT WEATHER
+                        </p>
+
+                        <h1 id="cityName">
+                            Nairobi
+                        </h1>
+
+                        <p id="currentDate">
+                            Today
+                        </p>
+
+                    </div>
+
+                    <div class="weather-icon" id="weatherIcon">
+                        ☀️
+                    </div>
+
+                </div>
+
+
+                <div class="temperature-container">
+
+                    <span
+                        class="temperature"
+                        id="temperature"
+                    >
+                        24°
+                    </span>
+
+                    <div class="temperature-info">
+
+                        <strong id="weatherDescription">
+                            Clear Sky
+                        </strong>
+
+                        <span>
+                            Feels like
+                            <b id="feelsLike">24°</b>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="weather-details">
+
+                    <div class="detail">
+                        <span class="detail-icon">💧</span>
+
+                        <div>
+                            <small>Humidity</small>
+                            <strong id="humidity">65%</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="detail">
+                        <span class="detail-icon">💨</span>
+
+                        <div>
+                            <small>Wind</small>
+                            <strong id="wind">12 km/h</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="detail">
+                        <span class="detail-icon">🌡️</span>
+
+                        <div>
+                            <small>Pressure</small>
+                            <strong id="pressure">1012 hPa</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="detail">
+                        <span class="detail-icon">👁️</span>
+
+                        <div>
+                            <small>Visibility</small>
+                            <strong id="visibility">10 km</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- FORECAST -->
+            <section class="forecast-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="label">FORECAST</p>
+                        <h2>5 Day Forecast</h2>
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="forecast-grid"
+                    id="forecastGrid"
+                >
+
+                    <!-- Forecast cards generated by JavaScript -->
+
+                </div>
+
+            </section>
+
+
+            <!-- EXTRA INFO -->
+            <section class="extra-grid">
+
+                <article class="info-card card">
+
+                    <div class="info-header">
+                        <span>🌅</span>
+                        <h3>Sunrise & Sunset</h3>
+                    </div>
+
+                    <div class="sun-times">
+
+                        <div>
+                            <span>🌅</span>
+                            <small>Sunrise</small>
+                            <strong id="sunrise">6:20 AM</strong>
+                        </div>
+
+                        <div>
+                            <span>🌇</span>
+                            <small>Sunset</small>
+                            <strong id="sunset">6:35 PM</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="info-card card">
+
+                    <div class="info-header">
+                        <span>🌧️</span>
+                        <h3>Today's Details</h3>
+                    </div>
+
+                    <div class="progress-item">
+
+                        <div>
+                            <span>Chance of rain</span>
+                            <strong id="rainChance">20%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                id="rainProgress"
+                                class="progress-bar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div>
+                            <span>Humidity</span>
+                            <strong id="humidityDetail">65%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                id="humidityProgress"
+                                class="progress-bar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © <span id="year"></span> SkyCast.
+            Weather information powered by OpenWeather.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
